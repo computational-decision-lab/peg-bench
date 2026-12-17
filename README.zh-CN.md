@@ -154,6 +154,6 @@ python -S research/kdd2027/run_software_demo.py --output-dir /tmp/peg-demo-new
 
 缺失历史源码的排查见 [导入问题记录](release_validation/legacy_import_diagnosis.json)。归档的 [`reproduce_tables.py`](artifact_snapshot/scripts/reproduce_tables.py) 仅输出带原机器路径的来源映射，不会重新生成表格。历史汇总支持检查，不支持完整评分路径重放；边界见 [发布范围](RELEASE_SCOPE.md)。
 
-代码采用 [MIT 许可](LICENSE)。外部数据遵守各自条款，UCI 零售衍生数据保留 [CC BY 4.0 来源说明](evidence/completed_20261103/README.md)。公开包不含商业原始行情及由其重建的完整 L2 张量。[Hugging Face 证据镜像](https://huggingface.co/datasets/colin-wang-research/peg-bench) 下载需批准并登录，运行合成示例不需要它。
+代码采用 [MIT 许可](LICENSE)。外部数据遵守各自条款，UCI 零售衍生数据保留 [CC BY 4.0 来源说明](evidence/completed_20261103/README.md)。公开包不含商业原始行情及由其重建的完整 L2 张量。
 
 [早期研究展示页](https://computational-decision-lab.github.io/peg-bench/) · [当前论文源码](paper/README.md) · [完整验证报告](release_validation/README.md)

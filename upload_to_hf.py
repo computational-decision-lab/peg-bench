@@ -6,7 +6,7 @@ folder_path = os.environ.get('HF_FOLDER', '/root/autodl-tmp/peg_bench_public_art
 token = os.environ.get('HF_TOKEN')
 private = os.environ.get('HF_PRIVATE', 'true').lower() == 'true'
 if not repo_id:
-    raise SystemExit('Set HF_REPO_ID, e.g. colin-wang-ai/peg-bench-artifact')
+    raise SystemExit('Set HF_REPO_ID to the destination dataset identifier')
 if not token:
     raise SystemExit('Set HF_TOKEN to a write-scoped Hugging Face user access token')
 create_repo(repo_id=repo_id, token=token, repo_type='dataset', private=private, exist_ok=True)
