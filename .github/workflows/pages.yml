@@ -41,13 +41,23 @@ jobs:
           script: |
             const owner = context.repo.owner
             const repo = context.repo.repo
-            const artifacts = await github.paginate(
-              github.rest.actions.listWorkflowRunArtifacts,
-              { owner, repo, run_id: context.runId, per_page: 100 }
-            )
-            const matches = artifacts.filter((artifact) => artifact.name === 'github-pages')
+            const artifactDeadline = Date.now() + 60 * 1000
+            let matches = []
+            while (Date.now() < artifactDeadline) {
+              const artifacts = await github.paginate(
+                github.rest.actions.listWorkflowRunArtifacts,
+                { owner, repo, run_id: context.runId, per_page: 100 }
+              )
+              matches = artifacts.filter((artifact) => artifact.name === 'github-pages')
+              if (matches.length === 1) break
+              if (matches.length > 1) {
+                throw new Error(`Expected one github-pages artifact, found ${matches.length}`)
+              }
+              core.info('Waiting for the Pages artifact to appear in the workflow run')
+              await new Promise((resolve) => setTimeout(resolve, 2000))
+            }
             if (matches.length !== 1) {
-              throw new Error(`Expected exactly one github-pages artifact, found ${matches.length}`)
+              throw new Error(`Expected one github-pages artifact, found ${matches.length}`)
             }
 
             const idToken = await core.getIDToken()
