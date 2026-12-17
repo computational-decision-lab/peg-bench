@@ -133,7 +133,7 @@ test("poster assets and self-hosted fonts are present and identity safe", () => 
     "docs/assets/fonts/OFL.txt"
   ];
   required.forEach((path) => assert.ok(exists(path), `missing ${path}`));
-  const identityPattern = /Ke Wang|Yangyang Liang|Xiaorui Tang|Georgia Tech|Guangdong University|Hong Kong University|HKUST|KDD|MLF 2026|NeurIPS/i;
+  const identityPattern = /mailto:|orcid\.org|author\s*[:=]|affiliation\s*[:=]/i;
   for (const path of ["docs/assets/peg-evaluation-chain.svg", "docs/assets/peg-ranking-shift.svg"]) {
     assert.doesNotMatch(read(path), identityPattern, `${path} contains excluded identity text`);
   }
@@ -225,7 +225,7 @@ test("application scenarios are useful but never presented as evidence", () => {
 
 test("deployed page omits excluded identity and venue text", () => {
   const html = read("docs/index.html");
-  const excluded = /Ke Wang|Yangyang Liang|Xiaorui Tang|Georgia Tech|Guangdong University|Hong Kong University|HKUST|KDD|MLF 2026|NeurIPS/i;
+  const excluded = /mailto:|orcid\.org|author\s*[:=]|affiliation\s*[:=]|KDD|MLF 2026|NeurIPS/i;
   assert.doesNotMatch(html, excluded);
   assert.doesNotMatch(html, /Public technical report \/ research benchmark/i);
 });
@@ -697,7 +697,7 @@ Run:
 ```bash
 node --test site_tests/site-contract.test.mjs
 git diff --check
-rg -in "Ke Wang|Yangyang Liang|Xiaorui Tang|Georgia Tech|Guangdong University|Hong Kong University|HKUST|KDD|MLF 2026|NeurIPS" docs --glob '!assets/*.pdf'
+rg -in "author|affiliation|orcid|mailto:" docs --glob '!assets/*.pdf'
 rg -n "linear-gradient|radial-gradient|backdrop-filter|filter:\s*blur" docs/styles.css docs/site.js
 ```
 

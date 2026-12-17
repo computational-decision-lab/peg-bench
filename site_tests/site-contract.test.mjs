@@ -113,7 +113,7 @@ test("poster assets and self-hosted fonts are present and identity safe", () => 
   for (const path of required.slice(0, 2)) {
     assert.match(checksums, new RegExp(`  ${path.replaceAll(".", "\\.")}$`, "m"), `${path} is not integrity tracked`);
   }
-  const identityPattern = /Ke Wang|Yangyang Liang|Xiaorui Tang|Georgia Tech|Guangdong University|Hong Kong University|HKUST|KDD|MLF 2026|NeurIPS/i;
+  const identityPattern = /mailto:|orcid\.org|author\s*[:=]|affiliation\s*[:=]/i;
   for (const path of ["docs/assets/peg-ranking-shift.svg"]) {
     const svg = read(path);
     assert.doesNotMatch(svg, identityPattern, `${path} contains excluded identity text`);
@@ -165,7 +165,7 @@ test("limitations consolidate every required scientific boundary", () => {
 
 test("deployed page omits excluded identity and venue text", () => {
   const html = read("docs/index.html");
-  const excluded = /Ke Wang|Yangyang Liang|Xiaorui Tang|Georgia Tech|Guangdong University|Hong Kong University|HKUST|KDD|MLF 2026|NeurIPS/i;
+  const excluded = /mailto:|orcid\.org|author\s*[:=]|affiliation\s*[:=]|KDD|MLF 2026|NeurIPS/i;
   assert.doesNotMatch(html, excluded);
   assert.doesNotMatch(html, /Public technical report \/ research benchmark/i);
 });

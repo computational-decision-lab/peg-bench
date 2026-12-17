@@ -15,9 +15,8 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 
 Or run `pdflatex main.tex`, `bibtex main`, and `pdflatex main.tex` twice.
 All referenced figure/table files and the bibliography are included.
-`main.pdf` is the current signed working preprint, not a venue-specific
-submission package. A conference submission still requires its own template,
-page limit and anonymization checks.
+`main.pdf` is the anonymous working preprint. Apply the target venue template
+and page limit before submission.
 
 `anc/` retains historical supplementary results and their documented audit
 scope. The new code and frozen evidence are in `../research/kdd2027/` and
